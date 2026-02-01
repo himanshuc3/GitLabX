@@ -30,6 +30,10 @@ export default defineManifest({
       matches: ['https://gitlab.com/*/*/-/merge_requests/*/commits'],
       js: ['src/contentScript/index.ts'],
     },
+    {
+      matches: ['https://gitlab.com/*/*/-/merge_requests']
+      js: ['src/contentScript/merge_requests_entry.ts']
+    }
   ],
   // side_panel: {
   //   default_path: 'sidepanel.html',

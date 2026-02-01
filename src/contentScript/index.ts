@@ -1,3 +1,4 @@
+import { createCommitHistoryButton } from "../utils/commitHistory"
 
 
 
@@ -41,8 +42,13 @@ function addBrowseHistoryButton() {
       const commitCount = Number(document.querySelector('.js-commits-count')?.textContent) || 0
       if(commitCount === els.length){
         clearInterval(intervalId!)
+        const prefixUrl = location.href.split('/-/')[0]
+        for(const el of els){
+          const commitSHA = el.querySelector('[data-clipboard-text]')?.getAttribute('data-clipboard-text')
+          el.appendChild(createCommitHistoryButton(`${prefixUrl}/-/tree/${commitSHA}`))
+        }
       }
-      return els
+      
     }
     getCTANodesInCommitHistory()
     intervalId = setInterval(getCTANodesInCommitHistory,5000)
