@@ -31,7 +31,7 @@ export default defineManifest({
       js: ['src/contentScript/index.ts'],
     },
     {
-      matches: ['https://gitlab.com/*/*/-/merge_requests']
+      matches: ['https://gitlab.com/*/*/-/merge_requests'],
       js: ['src/contentScript/merge_requests_entry.ts']
     }
   ],

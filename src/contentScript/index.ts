@@ -2,11 +2,6 @@ import { createCommitHistoryButton } from "../utils/commitHistory"
 
 
 
-function addBrowseHistoryButton() {
-  
-}
-
-
 
 
 (function init(){
